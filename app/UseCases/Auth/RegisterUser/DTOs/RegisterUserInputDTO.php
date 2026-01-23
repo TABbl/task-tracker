@@ -8,7 +8,8 @@ class RegisterUserInputDTO
         protected readonly string $firstName,
         protected readonly string $lastName,
         protected readonly string $email,
-        protected readonly string $password
+        protected readonly string $password,
+        protected readonly ?int $role = null,
     ) {}
 
     public function getFirstName(): string
@@ -29,5 +30,9 @@ class RegisterUserInputDTO
     public function getPassword(): string
     {
         return $this->password;
+    }
+    public function getRole(): ?int
+    {
+        return $this->role;
     }
 }
