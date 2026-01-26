@@ -1,9 +1,10 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Team\TeamController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\Registration\RegistrationController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -20,4 +21,9 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 Route::prefix('/auth')->group(function () {
     Route::post('/register-team', [AuthController::class, 'registerTeam']);
+});
+
+Route::post('/add-teammates', [TeamController::class, 'addTeammates']);
+Route::prefix('/registration')->group(function () {
+    Route::post('/team/register-teammates', [RegistrationController::class, 'registerTeammates']);
 });
