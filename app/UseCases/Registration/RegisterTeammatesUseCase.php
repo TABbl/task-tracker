@@ -2,11 +2,10 @@
 
 namespace App\UseCases\Registration;
 
-use App\Enums\Users\UserRoleEnum;
 use App\Models\Team;
 use App\Models\User;
-use App\UseCases\Auth\RegisterUser\DTOs\RegisterUserInputDTO;
 use App\UseCases\Registration\DTOs\RegisterTeammatesInputDTO;
+use App\UseCases\Registration\DTOs\RegisterUserInputDTO;
 
 class RegisterTeammatesUseCase
 {
@@ -14,13 +13,14 @@ class RegisterTeammatesUseCase
     {
         $batchInsertUsers = [];
         /** @var RegisterUserInputDTO $registerUserDTO */
-        foreach ($dto as $registerUserDTO) {
+        foreach ($dto->getUsers() as $registerUserDTO) {
             $batchInsertUsers[] = [
                 'first_name' => $registerUserDTO->getFirstName(),
                 'last_name' => $registerUserDTO->getLastName(),
                 'email' => $registerUserDTO->getEmail(),
-                'password' => $registerUserDTO->getPassword(),
-                'role' => $registerUserDTO->getRole(),
+                // TODO: remove password and add send multi mail with auth_codes
+                //'password' => $registerUserDTO->getPassword(),
+                'role' => $registerUserDTO->getRole()->value,
                 'team_id' => $team->id,
             ];
         }
