@@ -1,6 +1,8 @@
 <?php
 
-namespace App\UseCases\Auth\RegisterUser\DTOs;
+namespace App\UseCases\Registration\DTOs;
+
+use App\Enums\Users\UserRoleEnum;
 
 class RegisterUserInputDTO
 {
@@ -8,8 +10,9 @@ class RegisterUserInputDTO
         protected readonly string $firstName,
         protected readonly string $lastName,
         protected readonly string $email,
+        // TODO: remove password and add generate and send auth code in use case
         protected readonly string $password,
-        protected readonly ?int $role = null,
+        protected readonly UserRoleEnum $role,
     ) {}
 
     public function getFirstName(): string
@@ -31,7 +34,8 @@ class RegisterUserInputDTO
     {
         return $this->password;
     }
-    public function getRole(): ?int
+
+    public function getRole(): UserRoleEnum
     {
         return $this->role;
     }

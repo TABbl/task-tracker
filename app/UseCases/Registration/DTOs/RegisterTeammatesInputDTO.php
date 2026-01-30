@@ -2,19 +2,21 @@
 
 namespace App\UseCases\Registration\DTOs;
 
-use Illuminate\Support\Collection;
+use App\Enums\Users\UserRoleEnum;
 use Illuminate\Http\Request;
-use App\UseCases\Auth\RegisterUser\DTOs\RegisterUserInputDTO;
+use Illuminate\Support\Collection;
+
 class RegisterTeammatesInputDTO
 {
     public function __construct(
         protected readonly Collection $users,
-
     ) {}
+
     public function getUsers(): Collection
     {
         return $this->users;
     }
+
     public static function fromRequest(Request $request): RegisterTeammatesInputDTO
     {
         $data = $request->validated();
@@ -25,8 +27,9 @@ class RegisterTeammatesInputDTO
                 $userData['first_name'],
                 $userData['last_name'],
                 $userData['email'],
+                // TODO: remove password and add generate and send auth code in use case
                 $password,
-                $userData['role']
+                UserRoleEnum::fromName($userData['role'])
             ));
         }
         return new RegisterTeammatesInputDTO($registerUsersDTOs);

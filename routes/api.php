@@ -1,10 +1,9 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
-use App\Http\Controllers\Team\TeamController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Registration\RegistrationController;
+
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -16,14 +15,16 @@ use App\Http\Controllers\Registration\RegistrationController;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
+// Methods without authorization
 Route::prefix('/auth')->group(function () {
-    Route::post('/register-team', [AuthController::class, 'registerTeam']);
+    Route::post('/send-email-code', [AuthController::class, 'sendEmailAuthCode']);
+    Route::post('/authenticate', [AuthController::class, 'authenticateUser']);
 });
 
-Route::post('/add-teammates', [TeamController::class, 'addTeammates']);
-Route::prefix('/registration')->group(function () {
-    Route::post('/team/register-teammates', [RegistrationController::class, 'registerTeammates']);
+// Methods with authorization
+Route::prefix('/registration')->middleware('auth:sanctum')->group(function () {
+    Route::prefix('/team')->group(function () {
+        Route::post('/', [RegistrationController::class, 'registerTeamAndAdmin']);
+        Route::post('/register-teammates', [RegistrationController::class, 'registerTeammates']);
+    });
 });
