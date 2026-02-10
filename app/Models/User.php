@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Enums\Users\UserRoleEnum;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
@@ -28,6 +30,18 @@ class User extends Authenticatable
 
     public function team(): BelongsTo
     {
-        return $this->belongsTo(Team::class,'team_id', 'id');
+        return $this->belongsTo(Team::class, 'team_id', 'id');
+    }
+    public function projects(): HasMany
+    {
+        return $this->hasMany(ProjectUser::class, 'user_id', 'id');
+    }
+    public function isAdmin(): bool
+    {
+        return (int)$this->role === UserRoleEnum::ADMIN->value;
+    }
+    public function isManager(): bool
+    {
+        return (int)$this->role === UserRoleEnum::MANAGER->value;
     }
 }
