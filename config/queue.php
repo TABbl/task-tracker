@@ -38,7 +38,8 @@ return [
             'driver' => 'database',
             'table' => 'jobs',
             'queue' => 'default',
-            'retry_after' => 90,
+            // XXX: retry_after value should be more than job timeout
+            'retry_after' => 120,
             'after_commit' => false,
         ],
 

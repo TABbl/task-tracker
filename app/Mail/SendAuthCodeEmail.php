@@ -9,7 +9,7 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class SendAuthCode extends Mailable
+class SendAuthCodeEmail extends Mailable
 {
     use Queueable, SerializesModels;
 
@@ -18,7 +18,7 @@ class SendAuthCode extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Send Auth Code',
+            subject: 'Код авторизации',
         );
     }
 

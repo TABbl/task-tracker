@@ -17,7 +17,7 @@ use App\Http\Controllers\Registration\RegistrationController;
 
 // Methods without authorization
 Route::prefix('/auth')->group(function () {
-    Route::post('/send-email-code', [AuthController::class, 'sendEmailAuthCode']);
+    Route::post('/send-email-code', [AuthController::class, 'sendAuthCodeToEmail']);
     Route::post('/authenticate', [AuthController::class, 'authenticateUser']);
 });
 

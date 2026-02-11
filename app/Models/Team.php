@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Models\User;
 
+/**
+ * @mixin IdeHelperTeam
+ */
 class Team extends Model
 {
     use HasFactory;
