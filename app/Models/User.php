@@ -32,16 +32,19 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Team::class, 'team_id', 'id');
     }
+
     public function projects(): HasMany
     {
         return $this->hasMany(ProjectUser::class, 'user_id', 'id');
     }
+
     public function isAdmin(): bool
     {
-        return (int)$this->role === UserRoleEnum::ADMIN->value;
+        return $this->role === UserRoleEnum::ADMIN->value;
     }
+    
     public function isManager(): bool
     {
-        return (int)$this->role === UserRoleEnum::MANAGER->value;
+        return $this->role === UserRoleEnum::MANAGER->value;
     }
 }

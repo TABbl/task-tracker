@@ -12,7 +12,7 @@ class Board extends Model
 
     protected $fillable = [
         'project_id',
-        'column'
+        'columns'
     ];
 
     public function project(): BelongsTo

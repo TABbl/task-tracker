@@ -30,13 +30,13 @@ Route::prefix('/registration')->middleware('auth:sanctum')->group(function () {
     });
 });
 Route::prefix('/team')->middleware('auth:sanctum')->group(function(){
-    Route::prefix(' /{team_id}/projects')->group(function(){
-        Route::post('/',[ProjectController::class,'addProject'])->middleware('admin_or_manager');
+    Route::prefix('/projects')->group(function(){
+        Route::post('/',[ProjectController::class,'addProject'])
+        ->middleware('role:ADMIN,MANAGER');
         Route::get('/',[ProjectController::class,'getProjects']);
-        Route::post('/{project_id}/members',[ProjectController::class,'addTeamMembersToProject'])->middleware('admin_or_manager');
-        Route::get('/{project_id}/members',[ProjectController::class,'getMembers']);
-        Route::get('/{project_id}/boards',[ProjectController::class,'getBoards']);
+        Route::post('/{project}/members',[ProjectController::class,'addMembersToProject'])
+        ->middleware('role:ADMIN,MANAGER');
+        Route::get('/{project}/members',[ProjectController::class,'getMembers']);
+        Route::get('/{project}/boards',[ProjectController::class,'getBoards']);
     });
-    
-
 });

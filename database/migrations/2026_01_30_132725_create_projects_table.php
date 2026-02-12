@@ -13,8 +13,11 @@ return new class extends Migration
     {
         Schema::create('projects', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('name', 64);
+            $table->unsignedBigInteger('team_id');
             $table->timestamps();
+
+            $table->foreign('team_id')->references('id')->on('teams');
         });
     }
 

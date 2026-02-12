@@ -12,12 +12,11 @@ class Project extends Model
 
     protected $fillable = [
         'name',
+        'team_id'
     ];
     public function users(): HasMany
     {
         return $this->hasMany(ProjectUser::class, 'project_id', 'id');
-        //TODO создать проект с юзерами и через тинкер сделать $project = Project::first(); $project->users()->first() вернет ли юзеров?;
-
     }
     public function boards(): HasMany
     {
