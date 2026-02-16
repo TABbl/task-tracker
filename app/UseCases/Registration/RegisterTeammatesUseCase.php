@@ -18,8 +18,6 @@ class RegisterTeammatesUseCase
                 'first_name' => $registerUserDTO->getFirstName(),
                 'last_name' => $registerUserDTO->getLastName(),
                 'email' => $registerUserDTO->getEmail(),
-                // TODO: remove password and add send multi mail with auth_codes
-                //'password' => $registerUserDTO->getPassword(),
                 'role' => $registerUserDTO->getRole()->value,
                 'team_id' => $team->id,
             ];

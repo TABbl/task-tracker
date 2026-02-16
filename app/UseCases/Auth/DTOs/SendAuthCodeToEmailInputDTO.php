@@ -4,7 +4,7 @@ namespace App\UseCases\Auth\DTOs;
 
 use Illuminate\Http\Request;
 
-class SendEmailAuthCodeInputDTO
+class SendAuthCodeToEmailInputDTO
 {
     public function __construct(protected string $email)
     {
@@ -15,9 +15,9 @@ class SendEmailAuthCodeInputDTO
         return $this->email;
     }
 
-    public static function fromRequest(Request $request): SendEmailAuthCodeInputDTO
+    public static function fromRequest(Request $request): SendAuthCodeToEmailInputDTO
     {
         $data = $request->validated();
-        return new SendEmailAuthCodeInputDTO($data['email']);
+        return new SendAuthCodeToEmailInputDTO($data['email']);
     }
 }

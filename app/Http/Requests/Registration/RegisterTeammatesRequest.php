@@ -14,7 +14,7 @@ class RegisterTeammatesRequest extends FormRequest
             'users' => ['required', 'array', 'min:1'],
             'users.*.first_name' => ['required', 'string', 'max:64'],
             'users.*.last_name' => ['required', 'string', 'max:64'],
-            'users.*.email' => ['required', 'email:rfc', 'unique:users', 'max:255'],
+            'users.*.email' => ['required', 'email:rfc', 'distinct', 'unique:users', 'max:255'],
             'users.*.role' => ['required', 'string', Rule::in(UserRoleEnum::getNames())],
         ];
     }

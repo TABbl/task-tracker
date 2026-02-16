@@ -18,7 +18,7 @@ use App\Http\Controllers\Project\ProjectController;
 
 // Methods without authorization
 Route::prefix('/auth')->group(function () {
-    Route::post('/send-email-code', [AuthController::class, 'sendEmailAuthCode']);
+    Route::post('/send-email-code', [AuthController::class, 'sendAuthCodeToEmail']);
     Route::post('/authenticate', [AuthController::class, 'authenticateUser']);
 });
 
