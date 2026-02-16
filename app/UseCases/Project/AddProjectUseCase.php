@@ -12,17 +12,17 @@ class AddProjectUseCase
     {
         $project = Project::create(['name' => $dto->getName()]);
         $batchInsertIdsAndRoles = [];
-        //TODO posmotret pro attach()
+        $now = now();
         foreach ($dto->getUserIdsAndRoles() as $userData) {
             $batchInsertIdsAndRoles[] = [
-                'user_id' => $userData['user_id'],
+                'user_id' => $userData->id,
                 'project_id' => $project->id,
                 'role' => $userData['role']->value,
+                'created_at' => $now,
+                'updated_at' => $now
             ];
         }
         ProjectUser::insert($batchInsertIdsAndRoles);
-        //$project->users()->attach($dto->getUserIds()->toArray());
-
         return $project;
     }
 }

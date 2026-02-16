@@ -8,8 +8,8 @@ use Illuminate\Support\Collection;
 
 class GetBoardsUseCase
 {
-    public function execute(int $project_id): Collection
+    public function execute(Project $project): Collection
     {
-        return Board::where('project_id',$project_id)->get();
+        return $project->boards()->get();
     }
 }

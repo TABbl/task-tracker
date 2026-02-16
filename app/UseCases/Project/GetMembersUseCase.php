@@ -8,8 +8,8 @@ use Illuminate\Support\Collection;
 
 class GetMembersUseCase
 {
-    public function execute(int $project_id): Collection
+    public function execute(Project $project): Collection
     {
-        return Project::findOrFail($project_id)->users()->get();
+        return $project->users()->get();
     }
 }
