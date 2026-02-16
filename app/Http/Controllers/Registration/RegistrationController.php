@@ -12,7 +12,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 
-
 class RegistrationController extends Controller
 {
     public function registerTeamAndAdmin(
@@ -35,7 +34,6 @@ class RegistrationController extends Controller
 
     public function registerTeammates(RegisterTeammatesRequest $request, RegisterTeammatesUseCase $useCase): JsonResponse
     {
-        /** @var \Illuminate\Http\Request|\Illuminate\Foundation\Http\FormRequest $request */
         $user = $request->user();
         $dto = RegisterTeammatesInputDTO::fromRequest($request);
         $useCase->execute($dto, $user->team()->first());

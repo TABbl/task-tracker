@@ -13,7 +13,7 @@ class AddProjectRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:64'],
             'users' => ['required', 'array', 'min:1'],
-            'users.*.id' => ['required', 'integer', 'exists:users,id'],
+            'users.*.id' => ['required', 'integer', 'distinct', 'exists:users,id'],
             'users.*.role' => ['required', 'string', Rule::in(UserRoleEnum::getNames())],
         ];
     }
