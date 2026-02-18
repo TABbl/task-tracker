@@ -5,17 +5,20 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\Middleware;
+use App\Enums\Users\UserRoleEnum;
+use App\Models\User;
 
 class Role extends Middleware
 {
     public function handle(Request $request, Closure $next, ...$roles)
     {
+        /** @var User $user */
         $user = $request->user();
         if (!$user) {
             abort(403, 'Unauthorized access');
         }
         foreach ($roles as $role) {
-            if ($user->role->name === $role) {
+            if ($user->role === UserRoleEnum::getValueByName($role)) {
                 return $next($request);
             }
         }
