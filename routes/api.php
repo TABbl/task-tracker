@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Registration\RegistrationController;
 use App\Http\Controllers\Project\ProjectController;
+use App\Http\Controllers\User\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -40,3 +41,4 @@ Route::prefix('/team')->middleware('auth:sanctum')->group(function(){
         Route::get('/{project}/boards',[ProjectController::class,'getBoards']);
     });
 });
+Route::post('/user/profile/avatar',[UserController::class,''])->middleware('auth:sanctum');
