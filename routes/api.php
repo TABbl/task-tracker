@@ -41,4 +41,4 @@ Route::prefix('/team')->middleware('auth:sanctum')->group(function(){
         Route::get('/{project}/boards',[ProjectController::class,'getBoards']);
     });
 });
-Route::post('/user/profile/avatar',[UserController::class,''])->middleware('auth:sanctum');
+Route::put('/user/profile/avatar',[UserController::class,'updateUserAvatar'])->middleware('auth:sanctum');
