@@ -19,7 +19,6 @@ class UpdateUserAvatarInputDTO
     public static function fromRequest(Request $request): UpdateUserAvatarInputDTO
     {
         $data = $request->validated();
-        $avatar = $data['avatar'];
-        return new UpdateUserAvatarInputDTO($avatar);
+        return new UpdateUserAvatarInputDTO($data['avatar']);
     }
 }

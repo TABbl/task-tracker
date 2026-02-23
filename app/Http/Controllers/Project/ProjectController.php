@@ -15,8 +15,7 @@ use App\UseCases\Project\DTOs\AddMembersToProjectInputDTO;
 use App\UseCases\Project\AddMembersToProjectUseCase;
 use App\UseCases\Project\GetMembersUseCase;
 use App\UseCases\Project\GetBoardsUseCase;
-use Symfony\Component\Finder\Exception\AccessDeniedException;
-
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 class ProjectController extends Controller
 {
@@ -49,7 +48,7 @@ class ProjectController extends Controller
     public function getMembers(Project $project, GetMembersUseCase $useCase, Request $request): JsonResponse
     {
         if ($project->team_id !== $request->user()->team_id) {
-            throw new AccessDeniedException();
+            throw new AccessDeniedHttpException();
         }
         $members = $useCase->execute($project);
         $response = $members->toArray();
