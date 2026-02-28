@@ -15,7 +15,7 @@ use App\UseCases\Project\DTOs\AddMembersToProjectInputDTO;
 use App\UseCases\Project\AddMembersToProjectUseCase;
 use App\UseCases\Project\GetMembersUseCase;
 use App\UseCases\Project\GetBoardsUseCase;
-
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 class ProjectController extends Controller
 {
@@ -24,6 +24,7 @@ class ProjectController extends Controller
         $addProjectDTO = AddProjectInputDTO::fromRequest($request);
         return $useCase->execute($addProjectDTO);
     }
+
     public function getProjects(Request $request, GetProjectUseCase $useCase): JsonResponse
     {
         $user = $request->user();
@@ -34,6 +35,7 @@ class ProjectController extends Controller
             'data' => $response
         ], 200);
     }
+
     public function addMembersToProject(Project $project, AddMembersToProjectRequest $request, AddMembersToProjectUseCase $useCase): JsonResponse
     {
         $addMembersToProjectDTO = AddMembersToProjectInputDTO::fromRequest($request);
@@ -42,23 +44,20 @@ class ProjectController extends Controller
             'success' => true
         ], 201);
     }
-    public function getMembers(Project $project, GetMembersUseCase $useCase): JsonResponse
-    {
-        if ($project->team_id !== auth()->user()->team_id) {
-            return new JsonResponse([
-                'success' => false,
-                'message' => 'Unauthorized access to this project'
-            ], 403);
-        }
 
+    public function getMembers(Project $project, GetMembersUseCase $useCase, Request $request): JsonResponse
+    {
+        if ($project->team_id !== $request->user()->team_id) {
+            throw new AccessDeniedHttpException();
+        }
         $members = $useCase->execute($project);
         $response = $members->toArray();
-
         return new JsonResponse([
             'success' => true,
             'data' => $response
         ], 200);
     }
+
     public function getBoards(Project $project, GetBoardsUseCase $useCase): JsonResponse
     {
         $boards = $useCase->execute($project);
