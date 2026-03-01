@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Boards\BoardController;
+use App\Http\Controllers\Projects\ProjectController;
+use App\Http\Controllers\Registrations\RegistrationController;
+use App\Http\Controllers\Tasks\TaskController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Registration\RegistrationController;
-use App\Http\Controllers\Project\ProjectController;
 use App\Http\Controllers\User\UserController;
 
 /*
@@ -18,32 +20,52 @@ use App\Http\Controllers\User\UserController;
 */
 
 // Methods without authorization
+Route::post('/registration/team', [RegistrationController::class, 'registerTeamAndAdmin']);
+
 Route::prefix('/auth')->group(function () {
     Route::post('/send-email-code', [AuthController::class, 'sendAuthCodeToEmail']);
     Route::post('/authenticate', [AuthController::class, 'authenticateUser']);
 });
 
 // Methods with authorization
-Route::prefix('/registration')->middleware('auth:sanctum')->group(function () {
+Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('/team')->group(function () {
-        Route::post('/', [RegistrationController::class, 'registerTeamAndAdmin']);
         Route::post('/register-teammates', [RegistrationController::class, 'registerTeammates']);
+
+        Route::prefix('/projects')->group(function () {
+            Route::post('/',[ProjectController::class, 'addProject'])
+                ->middleware('role:ADMIN,MANAGER');
+            Route::get('/',[ProjectController::class, 'getProjects']);
+            Route::post('/{project}/members',[ProjectController::class, 'addMembersToProject'])
+                ->middleware('role:ADMIN,MANAGER');
+            Route::get('/{project}/members',[ProjectController::class, 'getMembers']);
+
+            Route::prefix('/{project}/boards')->group(function () {
+                Route::get('/', [ProjectController::class, 'getBoardsWithTasks']);
+                Route::put('/{board}', [BoardController::class, 'updateBoardTitle']);
+                Route::delete('/{board}', [BoardController::class, 'deleteBoard']);
+                Route::post('/{board}/columns', [BoardController::class, 'addColumnToBoard']);
+                Route::delete('/{board}/columns/{boardColumn}', [BoardController::class, 'deleteBoardColumn']);
+                Route::put('/{board}/columns/{boardColumn}', [BoardController::class, 'updateBoardColumn']);
+
+                Route::prefix('{board}/tasks')->group(function () {
+                    Route::post('/', [TaskController::class, 'addTask']);
+                    Route::patch('/{task}', [TaskController::class, 'updateTask']);
+                    Route::delete('/{task}', [TaskController::class, 'deleteTask']);
+                    Route::post('/{task}/priority', [TaskController::class, 'updateTaskPriority']);
+                    Route::post('/{task}/column', [TaskController::class, 'updateTaskColumn']);
+                    Route::prefix('/{task}/users')->group(function () {
+                        Route::post('/', [TaskController::class, 'addTaskUser']);
+                        Route::delete('/{user}', [TaskController::class, 'deleteTaskUser']);
+                        Route::patch('/{user}/role', [TaskController::class, 'updateTaskUserRole']);
+                    });
+                });
+            });
+        });
+    });
+
+    Route::prefix('/user/profile')->group(function(){
+        Route::put('/avatar',[UserController::class,'updateUserAvatar']);
+        Route::delete('/avatar',[UserController::class,'deleteUserAvatar']);
     });
 });
-Route::prefix('/team')->middleware('auth:sanctum')->group(function(){
-    Route::prefix('/projects')->group(function(){
-        Route::post('/',[ProjectController::class,'addProject'])
-        ->middleware('role:ADMIN,MANAGER');
-        Route::get('/',[ProjectController::class,'getProjects']);
-        Route::post('/{project}/members',[ProjectController::class,'addMembersToProject'])
-        ->middleware('role:ADMIN,MANAGER');
-        Route::get('/{project}/members',[ProjectController::class,'getMembers']);
-        Route::get('/{project}/boards',[ProjectController::class,'getBoards']);
-    });
-});
-Route::prefix('/user/profile')->middleware('auth:sanctum')->group(function(){
-    Route::put('/avatar',[UserController::class,'updateUserAvatar']);
-    Route::delete('/avatar',[UserController::class,'deleteUserAvatar']);
-});
-
-

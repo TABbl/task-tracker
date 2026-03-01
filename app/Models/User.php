@@ -3,12 +3,15 @@
 namespace App\Models;
 
 use App\Enums\Users\UserRoleEnum;
+use App\Models\Projects\ProjectUser;
+use App\Models\Tasks\TaskUser;
+use App\Models\Teams\Team;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -27,21 +30,25 @@ class User extends Authenticatable implements HasMedia
         'role',
         'team_id'
     ];
-
     protected $hidden = [
+        'created_at',
+        'updated_at',
         'remember_token',
     ];
-
-    protected $casts = [];
 
     public function team(): BelongsTo
     {
         return $this->belongsTo(Team::class, 'team_id', 'id');
     }
 
-    public function projects(): HasMany
+    public function projectUsers(): HasMany
     {
         return $this->hasMany(ProjectUser::class, 'user_id', 'id');
+    }
+
+    public function taskUser(): HasMany
+    {
+        return $this->hasMany(TaskUser::class, 'user_id', 'id');
     }
 
     public function isAdmin(): bool
@@ -53,7 +60,7 @@ class User extends Authenticatable implements HasMedia
     {
         return $this->role === UserRoleEnum::MANAGER->value;
     }
-    
+
     public function registerMediaConversions(?Media $media = null): void
     {
         $this->addMediaConversion('thumb')
