@@ -9,7 +9,7 @@ class UpdateTaskColumnRequest extends FormRequest
     public function rules(): array
     {
         return [
-          'board_column_id' => ['required', 'integer', 'exists:board_columns,id'],
+            'board_column_id' => ['required', 'integer', 'exists:board_columns,id'],
         ];
     }
 }

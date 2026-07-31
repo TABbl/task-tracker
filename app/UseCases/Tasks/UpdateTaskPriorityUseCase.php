@@ -17,6 +17,7 @@ class UpdateTaskPriorityUseCase
         }
         $task->task_priority_id = $dto->getPriorityId();
         $task->save();
+
         return $task;
     }
 

@@ -42,6 +42,7 @@ class RegisterTeamAndAdminInputDTO
     public static function fromRequest(Request $request): RegisterTeamAndAdminInputDTO
     {
         $data = $request->validated();
+
         return new RegisterTeamAndAdminInputDTO(
             $data['first_name'],
             $data['last_name'],

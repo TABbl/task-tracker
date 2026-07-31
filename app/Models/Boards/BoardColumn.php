@@ -18,12 +18,15 @@ class BoardColumn extends Model
     protected $fillable = [
         'board_id',
         'title',
-        'order'
+        'order',
     ];
+
     protected $hidden = [
         'created_at',
         'updated_at',
     ];
+
+    protected $casts = ['order' => 'float'];
 
     public function board(): BelongsTo
     {

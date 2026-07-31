@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\Projects;
 
+use App\Enums\Users\UserRoleEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use App\Enums\Users\UserRoleEnum;
 
 class AddProjectRequest extends FormRequest
 {

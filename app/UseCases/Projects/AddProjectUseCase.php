@@ -19,10 +19,11 @@ class AddProjectUseCase
                 'project_id' => $project->id,
                 'role' => $userData['role']->value,
                 'created_at' => $now,
-                'updated_at' => $now
+                'updated_at' => $now,
             ];
         }
         ProjectUser::insert($batchInsertIdsAndRoles);
+
         return $project;
     }
 }

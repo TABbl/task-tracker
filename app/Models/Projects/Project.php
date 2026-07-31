@@ -17,8 +17,9 @@ class Project extends Model
 
     protected $fillable = [
         'name',
-        'team_id'
+        'team_id',
     ];
+
     protected $hidden = [
         'created_at',
         'updated_at',

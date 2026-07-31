@@ -14,11 +14,9 @@ class AddTaskToBoardInputDTO
         protected ?int $priorityId,
         protected string $title,
         protected ?string $description,
-        protected ?int $order,
+        protected ?float $order,
         protected ?CarbonImmutable $deadlineAt,
-    )
-    {
-    }
+    ) {}
 
     public function getBoardColumnId(): int
     {
@@ -50,7 +48,7 @@ class AddTaskToBoardInputDTO
         return $this->description;
     }
 
-    public function getOrder(): ?int
+    public function getOrder(): ?float
     {
         return $this->order;
     }

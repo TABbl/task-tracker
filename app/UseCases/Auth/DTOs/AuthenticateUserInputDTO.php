@@ -6,9 +6,7 @@ use Illuminate\Http\Request;
 
 class AuthenticateUserInputDTO
 {
-    public function __construct(protected string $email, protected int $authCode)
-    {
-    }
+    public function __construct(protected string $email, protected int $authCode) {}
 
     public function getEmail(): string
     {
@@ -23,6 +21,7 @@ class AuthenticateUserInputDTO
     public static function fromRequest(Request $request): AuthenticateUserInputDTO
     {
         $data = $request->validated();
+
         return new AuthenticateUserInputDTO($data['email'], $data['auth_code']);
     }
 }

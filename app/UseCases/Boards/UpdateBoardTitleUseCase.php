@@ -11,6 +11,7 @@ class UpdateBoardTitleUseCase
     {
         $board->title = $dto->getTitle();
         $board->save();
+
         return $board;
     }
 }

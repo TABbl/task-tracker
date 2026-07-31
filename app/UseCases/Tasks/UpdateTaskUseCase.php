@@ -2,7 +2,6 @@
 
 namespace App\UseCases\Tasks;
 
-use App\Enums\Tasks\TaskUserRoleEnum;
 use App\Models\Boards\Board;
 use App\Models\Boards\BoardColumn;
 use App\Models\Projects\ProjectUser;
@@ -10,7 +9,6 @@ use App\Models\Tasks\Task;
 use App\Models\Tasks\TaskPriority;
 use App\Models\Tasks\TaskUser;
 use App\UseCases\Tasks\DTOs\UpdateTaskInputDTO;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class UpdateTaskUseCase
 {
@@ -18,13 +16,13 @@ class UpdateTaskUseCase
     {
         $updateData = $dto->getTaskUpdateData();
         foreach ($updateData as $field => $value) {
-            $task->$field = $value; //or use $task->fill($updateData->except(['board_column_id', 'task_priority_id', 'executor_user_id', 'member_user_id']))
+            $task->$field = $value; // or use $task->fill($updateData->except(['board_column_id', 'task_priority_id', 'executor_user_id', 'member_user_id']))
         }
         $task->save();
         return $task;
     }
 
-    //TODO: extract to repository soon
+    // TODO: extract to repository soon
     private function isHasColumnById(int $boardId, int $boardColumnId): bool
     {
         return BoardColumn::where('id', $boardColumnId)->where('board_id', $boardId)->exists();

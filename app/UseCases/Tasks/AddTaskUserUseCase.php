@@ -20,6 +20,7 @@ class AddTaskUserUseCase
             throw new NotFoundHttpException('user not found');
         }
         TaskUser::create(['task_id' => $task->id, 'user_id' => $dto->getUserId(), 'role' => TaskUserRoleEnum::MEMBER->value]);
+
         return $task;
     }
 }

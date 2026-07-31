@@ -9,8 +9,8 @@ class GetProjectUseCase
 {
     public function execute(User $user): Collection
     {
-         /** @var \Illuminate\Http\Request|\Illuminate\Foundation\Http\FormRequest $request */
+        /** @var \Illuminate\Http\Request|\Illuminate\Foundation\Http\FormRequest $request */
 
-        return $user->projects()->get();
+        return $user->projects()->get(); // FIX
     }
 }

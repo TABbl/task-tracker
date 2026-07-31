@@ -10,7 +10,7 @@ class UpdateBoardColumnUseCase
     public function execute(BoardColumn $boardColumn, UpdateBoardColumnInputDTO $dto): BoardColumn
     {
         $boardColumn->title = $dto->getTitle();
-        if ($dto->getOrder()) {
+        if (!is_null($dto->getOrder())) {
             $boardColumn->order = $dto->getOrder();
         }
         $boardColumn->save();

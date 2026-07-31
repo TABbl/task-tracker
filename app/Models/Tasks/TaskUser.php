@@ -19,6 +19,7 @@ class TaskUser extends Model
         'task_id',
         'role',
     ];
+
     protected $hidden = [
         'created_at',
         'updated_at',

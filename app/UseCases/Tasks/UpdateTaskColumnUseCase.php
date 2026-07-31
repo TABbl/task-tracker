@@ -20,7 +20,7 @@ class UpdateTaskColumnUseCase
         return $task;
     }
 
-    //TODO: extract to repository soon
+    // TODO: extract to repository soon
     private function isHasColumnById(int $boardId, int $boardColumnId): bool
     {
         return BoardColumn::where('id', $boardColumnId)->where('board_id', $boardId)->exists();

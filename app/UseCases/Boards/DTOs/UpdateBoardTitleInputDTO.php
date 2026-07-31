@@ -6,9 +6,7 @@ use Illuminate\Http\Request;
 
 class UpdateBoardTitleInputDTO
 {
-    public function __construct(protected string $title)
-    {
-    }
+    public function __construct(protected string $title) {}
 
     public function getTitle(): string
     {
@@ -18,6 +16,7 @@ class UpdateBoardTitleInputDTO
     public static function fromRequest(Request $request): self
     {
         $data = $request->validated();
+
         return new self($data['title']);
     }
 }

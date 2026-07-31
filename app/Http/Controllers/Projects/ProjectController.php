@@ -18,12 +18,12 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
-
 class ProjectController extends Controller
 {
     public function addProject(AddProjectRequest $request, AddProjectUseCase $useCase): Project
     {
         $addProjectDTO = AddProjectInputDTO::fromRequest($request);
+
         return $useCase->execute($addProjectDTO);
     }
 
@@ -32,9 +32,10 @@ class ProjectController extends Controller
         $user = $request->user();
         $projects = $useCase->execute($user);
         $response = $projects->toArray();
+
         return new JsonResponse([
             'success' => true,
-            'data' => $response
+            'data' => $response,
         ], 200);
     }
 
@@ -42,39 +43,42 @@ class ProjectController extends Controller
     {
         $addMembersToProjectDTO = AddMembersToProjectInputDTO::fromRequest($request);
         $useCase->execute($project, $addMembersToProjectDTO);
+
         return new JsonResponse([
-            'success' => true
+            'success' => true,
         ], 201);
     }
 
     public function getMembers(Project $project, GetMembersUseCase $useCase, Request $request): JsonResponse
     {
         if ($project->team_id !== $request->user()->team_id) {
-            throw new AccessDeniedHttpException();
+            throw new AccessDeniedHttpException;
         }
         $members = $useCase->execute($project);
         $response = $members->toArray();
+
         return new JsonResponse([
             'success' => true,
-            'data' => $response
+            'data' => $response,
         ], 200);
     }
+
     public function getBoardsWithTasks(
         Request $request,
         Project $project,
         GetBoardsWithTasksUseCase $useCase
-    ): JsonResponse
-    {
+    ): JsonResponse {
         /** @var User $user */
         $user = $request->user();
         if ($user->team_id !== $project->team_id) {
-            throw new AccessDeniedHttpException();
+            throw new AccessDeniedHttpException;
         }
         $boardsWithTasks = $useCase->execute($project);
         $response = $boardsWithTasks->toArray();
+
         return new JsonResponse([
             'success' => true,
-            'data' => $response
+            'data' => $response,
         ], 200);
     }
 }

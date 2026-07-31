@@ -10,7 +10,7 @@ class UpdateBoardColumnRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:128'],
-            'order' => ['nullable', 'integer', 'min:1'],
+            'order' => ['nullable', 'numeric', 'min:0'],
         ];
     }
 }

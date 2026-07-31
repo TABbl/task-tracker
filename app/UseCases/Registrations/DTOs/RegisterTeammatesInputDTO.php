@@ -29,6 +29,7 @@ class RegisterTeammatesInputDTO
                 UserRoleEnum::fromName($userData['role'])
             ));
         }
+
         return new RegisterTeammatesInputDTO($registerUsersDTOs);
     }
 }

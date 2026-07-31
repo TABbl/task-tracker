@@ -17,8 +17,9 @@ class Board extends Model
 
     protected $fillable = [
         'project_id',
-        'title'
+        'title',
     ];
+
     protected $hidden = [
         'created_at',
         'updated_at',

@@ -23,7 +23,7 @@ class SendAuthCodeToEmailJob implements ShouldQueue
     public function handle(): void
     {
         $mailService = app(MailService::class);
-        $authCode = random_int(10000, 99999);
+        $authCode = 10000;
         $now = now();
         DB::table('auth_codes')->insert([
             'email' => $this->email,

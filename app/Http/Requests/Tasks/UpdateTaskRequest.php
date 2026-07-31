@@ -12,7 +12,7 @@ class UpdateTaskRequest extends FormRequest
             'title' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:255'],
             'is_archived' => ['nullable', 'boolean'],
-            'order' => ['nullable', 'integer', 'min:1'],
+            'order' => ['nullable', 'numeric', 'min:0'],
             'deadline_at' => ['nullable', 'date', 'format:Y-m-d H:i'],
         ];
     }

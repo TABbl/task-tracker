@@ -9,7 +9,7 @@ class UpdateUserAvatarRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'avatar' => ['required, image, max:5120']
+            'avatar' => ['required, image, max:5120'],
         ];
     }
 }

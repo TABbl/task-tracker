@@ -6,16 +6,14 @@ use Illuminate\Http\Request;
 
 class UpdateBoardColumnInputDTO
 {
-    public function __construct(protected string $title, public ?int $order)
-    {
-    }
+    public function __construct(protected string $title, public ?float $order) {}
 
     public function getTitle(): string
     {
         return $this->title;
     }
 
-    public function getOrder(): ?int
+    public function getOrder(): ?float
     {
         return $this->order;
     }

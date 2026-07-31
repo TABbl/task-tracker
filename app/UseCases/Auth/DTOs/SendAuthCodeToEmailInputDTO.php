@@ -6,9 +6,7 @@ use Illuminate\Http\Request;
 
 class SendAuthCodeToEmailInputDTO
 {
-    public function __construct(protected string $email)
-    {
-    }
+    public function __construct(protected string $email) {}
 
     public function getEmail(): string
     {
@@ -18,6 +16,7 @@ class SendAuthCodeToEmailInputDTO
     public static function fromRequest(Request $request): SendAuthCodeToEmailInputDTO
     {
         $data = $request->validated();
+
         return new SendAuthCodeToEmailInputDTO($data['email']);
     }
 }

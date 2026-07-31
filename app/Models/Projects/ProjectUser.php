@@ -15,11 +15,13 @@ class ProjectUser extends Model
     use HasFactory;
 
     protected $table = 'project_users';
+
     protected $fillable = [
         'project_id',
         'user_id',
         'role',
     ];
+
     protected $hidden = [
         'created_at',
         'updated_at',

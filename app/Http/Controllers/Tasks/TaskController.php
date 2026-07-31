@@ -39,7 +39,7 @@ class TaskController extends Controller
         /** @var User $user */
         $user = $request->user();
         if ($user->team_id !== $board->project()->first()->team_id || (!$user->isAdmin() && !$user->isManager())) {
-            throw new AccessDeniedHttpException();
+            throw new AccessDeniedHttpException;
         }
         $addTaskDTO = AddTaskToBoardInputDTO::fromRequest($request);
         $task = $useCase->execute($user, $board, $addTaskDTO);
@@ -54,12 +54,11 @@ class TaskController extends Controller
         Task $task,
         UpdateTaskRequest $request,
         UpdateTaskUseCase $useCase
-    ): JsonResponse
-    {
+    ): JsonResponse {
         /** @var User $user */
         $user = $request->user();
         if ($user->team_id !== $board->project()->first()->team_id) {
-            throw new AccessDeniedHttpException();
+            throw new AccessDeniedHttpException;
         }
         $updateTaskDTO = UpdateTaskInputDTO::fromRequest($request);
         $task = $useCase->execute($task, $updateTaskDTO);
@@ -73,12 +72,13 @@ class TaskController extends Controller
     {
         /** @var User $user */
         $user = $request->user();
-        //TODO: extract to repository
+        // TODO: extract to repository
         if (!$user->projectUsers()->where('project_id', $board->project_id)->exists()) {
-            throw new AccessDeniedHttpException();
+            throw new AccessDeniedHttpException;
         }
         $useCase->execute($task);
-        return new JsonResponse(['success' => true], 204); //TODO: find out which and when status code should we use
+
+        return new JsonResponse(['success' => true], 204); // TODO: find out which and when status code should we use
     }
 
     public function updateTaskPriority(
@@ -86,13 +86,12 @@ class TaskController extends Controller
         Task $task,
         UpdateTaskPriorityRequest $request,
         UpdateTaskPriorityUseCase $useCase
-    ): JsonResponse
-    {
+    ): JsonResponse {
         /** @var User $user */
         $user = $request->user();
-        //TODO: extract to repository
+        // TODO: extract to repository
         if (!$user->projectUsers()->where('project_id', $board->project_id)->exists()) {
-            throw new AccessDeniedHttpException();
+            throw new AccessDeniedHttpException;
         }
         $updateTaskPriorityDTO = UpdateTaskPriorityInputDTO::fromRequest($request);
         $task = $useCase->execute($board, $task, $updateTaskPriorityDTO);
@@ -107,13 +106,12 @@ class TaskController extends Controller
         Task $task,
         UpdateTaskColumnRequest $request,
         UpdateTaskColumnUseCase $useCase
-    ): JsonResponse
-    {
+    ): JsonResponse {
         /** @var User $user */
         $user = $request->user();
-        //TODO: extract to repository
+        // TODO: extract to repository
         if (!$user->projectUsers()->where('project_id', $board->project_id)->exists()) {
-            throw new AccessDeniedHttpException();
+            throw new AccessDeniedHttpException;
         }
         $updateTaskColumnDTO = UpdateTaskColumnInputDTO::fromRequest($request);
         $task = $useCase->execute($board, $task, $updateTaskColumnDTO);
@@ -128,13 +126,12 @@ class TaskController extends Controller
         Task $task,
         AddTaskUserRequest $request,
         AddTaskUserUseCase $useCase
-    )
-    {
+    ) {
         /** @var User $user */
         $user = $request->user();
-        //TODO: extract to repository
+        // TODO: extract to repository
         if (!$user->projectUsers()->where('project_id', $board->project_id)->exists()) {
-            throw new AccessDeniedHttpException();
+            throw new AccessDeniedHttpException;
         }
         $addTaskUserDTO = AddTaskUserInputDTO::fromRequest($request);
         $task = $useCase->execute($board, $task, $addTaskUserDTO);
@@ -149,17 +146,17 @@ class TaskController extends Controller
         Task $task,
         DeleteTaskUserRequest $request,
         DeleteTaskUserUseCase $useCase
-    ): JsonResponse
-    {
+    ): JsonResponse {
         /** @var User $user */
         $user = $request->user();
-        //TODO: extract to repository
+        // TODO: extract to repository
         if (!$user->projectUsers()->where('project_id', $board->project_id)->exists()) {
-            throw new AccessDeniedHttpException();
+            throw new AccessDeniedHttpException;
         }
         $deleteTaskUserDTO = DeleteTaskUserInputDTO::fromRequest($request);
         $useCase->execute($task, $deleteTaskUserDTO);
-        return new JsonResponse(['success' => true], 204); //TODO: find out which and when status code should we use
+
+        return new JsonResponse(['success' => true], 204); // TODO: find out which and when status code should we use
     }
 
     public function updateTaskUserRole(
@@ -167,13 +164,12 @@ class TaskController extends Controller
         Task $task,
         UpdateTaskUserRoleRequest $request,
         UpdateTaskUserRoleUseCase $useCase
-    ): JsonResponse
-    {
+    ): JsonResponse {
         /** @var User $user */
         $user = $request->user();
-        //TODO: extract to repository
+        // TODO: extract to repository
         if (!$user->projectUsers()->where('project_id', $board->project_id)->exists()) {
-            throw new AccessDeniedHttpException();
+            throw new AccessDeniedHttpException;
         }
         $updateTaskUserRoleDTO = UpdateTaskUserRoleDTO::fromRequest($request);
         $useCase->execute($task, $updateTaskUserRoleDTO);

@@ -28,8 +28,9 @@ class User extends Authenticatable implements HasMedia
         'last_name',
         'email',
         'role',
-        'team_id'
+        'team_id',
     ];
+
     protected $hidden = [
         'created_at',
         'updated_at',
@@ -69,5 +70,4 @@ class User extends Authenticatable implements HasMedia
             ->sharpen(10)
             ->performOnCollections();
     }
-
 }

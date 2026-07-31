@@ -18,7 +18,8 @@ class AddMembersToProjectInputDTO
     public static function fromRequest(Request $request): AddMembersToProjectInputDTO
     {
         $data = $request->validated();
-        $usersIds = array_column($data['users'],'id');
+        $usersIds = array_column($data['users'], 'id');
+
         return new AddMembersToProjectInputDTO($usersIds);
     }
 }

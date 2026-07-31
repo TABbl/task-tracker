@@ -18,6 +18,7 @@ class TaskTimer extends Model
         'start_at',
         'end_at',
     ];
+
     protected $hidden = [
         'created_at',
         'updated_at',

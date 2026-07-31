@@ -31,7 +31,11 @@ class AddTaskToBoardUseCase
         }
         return DB::transaction(function () use ($user, $executorUser, $dto) {
             $now = now();
-            $task = Task::create($dto->toArray());
+            $taskData = $dto->toArray();
+            if (is_null($taskData['order'])) {
+                $taskData['order'] = Task::where('board_column_id', $dto->getBoardColumnId())->max('order') + 1.0;
+            }
+            $task = Task::create($taskData);
             $batchTaskUsersArr = [
                 'user_id' => $user->id,
                 'task_id' => $task->id,
@@ -62,7 +66,7 @@ class AddTaskToBoardUseCase
         });
     }
 
-    //TODO: extract to repository soon
+    // TODO: extract to repository soon
     private function isUsersBelongToTeam(int $teamId, array $usersIds): bool
     {
         return !User::whereIn('id', $usersIds)->where('team_id', '!=', $teamId)->exists();

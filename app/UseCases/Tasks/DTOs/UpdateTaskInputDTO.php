@@ -8,9 +8,7 @@ use Illuminate\Validation\ValidationException;
 
 class UpdateTaskInputDTO
 {
-    public function __construct(protected Collection $taskUpdateData)
-    {
-    }
+    public function __construct(protected Collection $taskUpdateData) {}
 
     public function getTaskUpdateData(): Collection
     {

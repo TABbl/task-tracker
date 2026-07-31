@@ -7,9 +7,7 @@ use App\Models\User;
 
 class TeamAndAdminDTO
 {
-    public function __construct(protected Team $team, protected User $user)
-    {
-    }
+    public function __construct(protected Team $team, protected User $user) {}
 
     public function getTeam(): Team
     {

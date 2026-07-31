@@ -2,11 +2,11 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\Users\UserRoleEnum;
+use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\Middleware;
-use App\Enums\Users\UserRoleEnum;
-use App\Models\User;
 
 class Role extends Middleware
 {

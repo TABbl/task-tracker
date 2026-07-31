@@ -16,7 +16,7 @@ class AddTaskToBoardRequest extends FormRequest
             'members_users_ids.*.id' => ['required', 'integer', 'exists:users,id'],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:255'],
-            'order' => ['nullable', 'integer', 'min:1'],
+            'order' => ['nullable', 'numeric', 'min:0'],
             'deadline_at' => ['nullable', 'date', 'format:Y-m-d H:i'],
         ];
     }

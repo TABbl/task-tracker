@@ -10,6 +10,7 @@ class AddColumnToBoardUseCase
 {
     public function execute(Board $board, AddColumnToBoardInputDTO $dto): BoardColumn
     {
-        return BoardColumn::create(['board_id' => $board->id, 'title' => $dto->getTitle(), 'order' => $dto->getOrder()]);
+        $order = $dto->getOrder() ?? BoardColumn::where('board_id', $board->id)->max('order') + 1.0;
+        return BoardColumn::create(['board_id' => $board->id, 'title' => $dto->getTitle(), 'order' => $order]);
     }
 }

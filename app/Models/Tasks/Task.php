@@ -24,11 +24,13 @@ class Task extends Model
         'order',
         'deadline_at',
     ];
+
     protected $hidden = [
         'created_at',
         'updated_at',
     ];
-    protected $casts = ['is_archived' => 'boolean'];
+
+    protected $casts = ['is_archived' => 'boolean', 'order' => 'float'];
 
     public function taskUsers(): HasMany
     {

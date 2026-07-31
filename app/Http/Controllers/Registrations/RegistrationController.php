@@ -17,8 +17,7 @@ class RegistrationController extends Controller
     public function registerTeamAndAdmin(
         RegisterTeamAndAdminRequest $request,
         RegisterTeamAndAdminUseCase $useCase
-    ): JsonResponse
-    {
+    ): JsonResponse {
         $registerTeamAndAdminDTO = RegisterTeamAndAdminInputDTO::fromRequest($request);
         $teamAndAdminDTO = DB::transaction(function () use ($registerTeamAndAdminDTO, $useCase) {
             return $useCase->execute($registerTeamAndAdminDTO);
@@ -26,6 +25,7 @@ class RegistrationController extends Controller
         // TODO: extract out of here soon
         $authToken = $teamAndAdminDTO->getUser()->createToken('token')->plainTextToken;
         $response = array_merge($teamAndAdminDTO->toArray(), ['auth_token' => $authToken]);
+
         return new JsonResponse([
             'success' => true,
             'data' => $response,
@@ -37,6 +37,7 @@ class RegistrationController extends Controller
         $user = $request->user();
         $dto = RegisterTeammatesInputDTO::fromRequest($request);
         $useCase->execute($dto, $user->team()->first());
+
         return new JsonResponse([
             'success' => true,
             'data' => '',

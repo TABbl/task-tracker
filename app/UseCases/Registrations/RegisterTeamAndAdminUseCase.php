@@ -12,7 +12,7 @@ class RegisterTeamAndAdminUseCase
 {
     public function execute(RegisterTeamAndAdminInputDTO $dto): TeamAndAdminDTO
     {
-        $team = Team::create(['name'=> $dto->getTeamName()]);
+        $team = Team::create(['name' => $dto->getTeamName()]);
         $teamAdmin = User::create([
             'first_name' => $dto->getFirstName(),
             'last_name' => $dto->getLastName(),
@@ -20,6 +20,7 @@ class RegisterTeamAndAdminUseCase
             'role' => UserRoleEnum::ADMIN->value,
             'team_id' => $team->id,
         ]);
+
         return new TeamAndAdminDTO($team, $teamAdmin);
     }
 }
