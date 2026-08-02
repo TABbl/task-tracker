@@ -5,6 +5,7 @@ use App\Http\Controllers\Boards\BoardController;
 use App\Http\Controllers\Projects\ProjectController;
 use App\Http\Controllers\Registrations\RegistrationController;
 use App\Http\Controllers\Tasks\TaskController;
+use App\Http\Controllers\Teams\TeamController;
 use App\Http\Controllers\User\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,7 +21,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 // Methods without authorization
-Route::post('/registration/team', [RegistrationController::class, 'registerTeamAndAdmin']);
+Route::post('/registration', [RegistrationController::class, 'register']);
 
 Route::prefix('/auth')->group(function () {
     Route::post('/send-email-code', [AuthController::class, 'sendAuthCodeToEmail']);
@@ -30,6 +31,8 @@ Route::prefix('/auth')->group(function () {
 
 // Methods with authorization
 Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/teams', [TeamController::class, 'createTeam']);
+
     Route::prefix('/team')->group(function () {
         Route::post('/register-teammates', [RegistrationController::class, 'registerTeammates']);
     });
