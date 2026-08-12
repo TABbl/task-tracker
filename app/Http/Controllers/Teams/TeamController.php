@@ -2,11 +2,18 @@
 
 namespace App\Http\Controllers\Teams;
 
+use App\Enums\Teams\TeamUserRoleEnum;
+use App\Http\Requests\Registrations\InviteTeammatesRequest;
 use App\Http\Requests\Teams\CreateTeamRequest;
+use App\Models\Teams\Team;
+use App\Models\Teams\TeamUser;
+use App\UseCases\Registrations\DTOs\InviteTeammatesInputDTO;
 use App\UseCases\Teams\CreateTeamUseCase;
 use App\UseCases\Teams\DTOs\CreateTeamInputDTO;
+use App\UseCases\Teams\InviteTeammatesUseCase;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controller;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 class TeamController extends Controller
 {
@@ -17,6 +24,22 @@ class TeamController extends Controller
         return new JsonResponse([
             'success' => true,
             'data' => $team->toArray(),
+        ], 201);
+    }
+
+    public function inviteTeammates(Team $team, InviteTeammatesRequest $request, InviteTeammatesUseCase $useCase): JsonResponse
+    {
+        $user = $request->user();
+        if (!TeamUser::where('team_id', $team->id)
+            ->where('user_id', $user->id)->whereIn('role', [TeamUserRoleEnum::ADMIN, TeamUserRoleEnum::MANAGER])->exists()
+        ) {
+            throw new AccessDeniedHttpException;
+        }
+        $dto = InviteTeammatesInputDTO::fromRequest($request);
+        $useCase->execute($dto, $team);
+        return new JsonResponse([
+            'success' => true,
+            'data' => '',
         ], 201);
     }
 }

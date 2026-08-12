@@ -33,8 +33,8 @@ Route::prefix('/auth')->group(function () {
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/teams', [TeamController::class, 'createTeam']);
 
-    Route::prefix('/team')->group(function () {
-        Route::post('/register-teammates', [RegistrationController::class, 'registerTeammates']);
+    Route::prefix('/teams')->group(function () {
+        Route::post('/{team}/invite-teammates', [TeamController::class, 'inviteTeammates']);
     });
 
     Route::prefix('/projects')->group(function () {

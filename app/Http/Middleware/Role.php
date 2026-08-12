@@ -2,7 +2,7 @@
 
 namespace App\Http\Middleware;
 
-use App\Enums\Users\UserRoleEnum;
+use App\Enums\Teams\TeamUserRoleEnum;
 use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
@@ -14,11 +14,11 @@ class Role extends Middleware
     {
         /** @var User $user */
         $user = $request->user();
-        if (!$user) {
+        if (! $user) {
             abort(403, 'Unauthorized access');
         }
         foreach ($roles as $role) {
-            if ($user->role === UserRoleEnum::getValueByName($role)) {
+            if ($user->role === TeamUserRoleEnum::getValueByName($role)) {
                 return $next($request);
             }
         }
