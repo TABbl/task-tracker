@@ -2,12 +2,11 @@
 
 namespace App\Models;
 
-use App\Enums\Users\UserRoleEnum;
+use App\Enums\Teams\TeamUserRoleEnum;
 use App\Models\Projects\ProjectUser;
 use App\Models\Tasks\TaskUser;
-use App\Models\Teams\Team;
+use App\Models\Teams\TeamUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -21,14 +20,12 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  */
 class User extends Authenticatable implements HasMedia
 {
-    use HasApiTokens, HasFactory, Notifiable, InteractsWithMedia;
+    use HasApiTokens, HasFactory, InteractsWithMedia, Notifiable;
 
     protected $fillable = [
         'first_name',
         'last_name',
         'email',
-        'role',
-        'team_id',
     ];
 
     protected $hidden = [
@@ -37,9 +34,9 @@ class User extends Authenticatable implements HasMedia
         'remember_token',
     ];
 
-    public function team(): BelongsTo
+    public function teamUsers(): HasMany
     {
-        return $this->belongsTo(Team::class, 'team_id', 'id');
+        return $this->hasMany(TeamUser::class, 'user_id', 'id');
     }
 
     public function projectUsers(): HasMany
@@ -47,19 +44,19 @@ class User extends Authenticatable implements HasMedia
         return $this->hasMany(ProjectUser::class, 'user_id', 'id');
     }
 
-    public function taskUser(): HasMany
+    public function taskUsers(): HasMany
     {
         return $this->hasMany(TaskUser::class, 'user_id', 'id');
     }
 
     public function isAdmin(): bool
     {
-        return $this->role === UserRoleEnum::ADMIN->value;
+        return $this->role === TeamUserRoleEnum::ADMIN->value;
     }
 
     public function isManager(): bool
     {
-        return $this->role === UserRoleEnum::MANAGER->value;
+        return $this->role === TeamUserRoleEnum::MANAGER->value;
     }
 
     public function registerMediaConversions(?Media $media = null): void

@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models\Teams;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class TeamUser extends Model
+{
+    protected $fillable = ['team_id', 'user_id', 'role'];
+
+    protected $hidden = ['created_at', 'updated_at'];
+
+    public function team(): BelongsTo
+    {
+        return $this->belongsTo(Team::class, 'team_id', 'id');
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id', 'id');
+    }
+}

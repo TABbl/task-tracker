@@ -12,7 +12,7 @@ services:
         condition: service_healthy
     networks:
       - task-tracker-network
-      - shared-network
+#      - shared-network
 
   db:
     image: postgres:15
@@ -47,7 +47,9 @@ services:
     depends_on:
       - laravel-app
     networks:
-      - shared-network
+      - task-tracker-network
+#    networks:
+#      - shared-network
 
   # Redis
 #  redis:
@@ -61,9 +63,9 @@ networks:
   task-tracker-network:
     driver: bridge
 
-  shared-network:
-    #driver: bridge
-    external: true
+#  shared-network:
+#    driver: bridge
+#    external: true
 
 volumes:
   pgdata:

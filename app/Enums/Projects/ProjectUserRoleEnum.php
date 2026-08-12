@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Enums\Users;
+namespace App\Enums\Projects;
 
-enum UserRoleEnum: int
+enum ProjectUserRoleEnum: int
 {
     case ADMIN = 1;
     case MANAGER = 2;

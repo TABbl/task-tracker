@@ -1,6 +1,6 @@
 <?php
 
-use App\Enums\Users\UserRoleEnum;
+use App\Enums\Projects\ProjectUserRoleEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -16,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('project_id');
             $table->unsignedBigInteger('user_id');
-            $table->tinyInteger('role')->default(UserRoleEnum::MEMBER->value);
+            $table->tinyInteger('role')->default(ProjectUserRoleEnum::MEMBER->value);
             $table->timestamps();
             $table->foreign('project_id')->references('id')->on('projects')->onDelete('cascade');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');

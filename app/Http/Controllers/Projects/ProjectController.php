@@ -20,6 +20,7 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 class ProjectController extends Controller
 {
+    // TODO: разделить создание проекта и добавления в него пользователей
     public function addProject(AddProjectRequest $request, AddProjectUseCase $useCase): Project
     {
         $addProjectDTO = AddProjectInputDTO::fromRequest($request);
