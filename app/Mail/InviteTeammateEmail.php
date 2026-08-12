@@ -29,7 +29,7 @@ class InviteTeammateEmail extends Mailable
         return new Content(
             view: 'emails.invite_teammate',
             with: [
-                'inviteUrl' => url("/register/invite/{$this->token}"),
+                'inviteUrl' => url("/register/invite?token={$this->token}"),
                 'teamName' => $this->teamName,
             ]
         );

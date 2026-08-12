@@ -34,6 +34,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/teams', [TeamController::class, 'createTeam']);
 
     Route::prefix('/teams')->group(function () {
+        Route::post('/accept-invite', [TeamController::class, 'acceptTeamInvitation']);
         Route::post('/{team}/invite-teammates', [TeamController::class, 'inviteTeammates']);
     });
 

@@ -4,11 +4,14 @@ namespace App\Http\Controllers\Teams;
 
 use App\Enums\Teams\TeamUserRoleEnum;
 use App\Http\Requests\Registrations\InviteTeammatesRequest;
+use App\Http\Requests\Teams\AcceptTeamInvitationRequest;
 use App\Http\Requests\Teams\CreateTeamRequest;
 use App\Models\Teams\Team;
 use App\Models\Teams\TeamUser;
 use App\UseCases\Registrations\DTOs\InviteTeammatesInputDTO;
+use App\UseCases\Teams\AcceptTeamInvitationUseCase;
 use App\UseCases\Teams\CreateTeamUseCase;
+use App\UseCases\Teams\DTOs\AcceptTeamInvitationInputDTO;
 use App\UseCases\Teams\DTOs\CreateTeamInputDTO;
 use App\UseCases\Teams\InviteTeammatesUseCase;
 use Illuminate\Http\JsonResponse;
@@ -41,5 +44,15 @@ class TeamController extends Controller
             'success' => true,
             'data' => '',
         ], 201);
+    }
+
+    public function acceptTeamInvitation(AcceptTeamInvitationRequest $request, AcceptTeamInvitationUseCase $useCase): JsonResponse
+    {
+        $user = $request->user();
+        $dto = AcceptTeamInvitationInputDTO::fromRequest($request);
+        $useCase->execute($user, $dto);
+        return new JsonResponse([
+            'success' => true,
+        ], 200);
     }
 }
