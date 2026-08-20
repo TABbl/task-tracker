@@ -2,84 +2,106 @@
 
 namespace App\Http\Controllers\Projects;
 
-use App\Http\Requests\Projects\AddMembersToProjectRequest;
+use App\Http\Requests\Projects\AddUsersToProjectRequest;
 use App\Http\Requests\Projects\AddProjectRequest;
+use App\Http\Requests\Projects\UpdateProjectUserRoleRequest;
+use App\Http\Requests\Projects\UpdateProjectUsersRolesRequest;
 use App\Models\Projects\Project;
+use App\Models\Teams\Team;
 use App\Models\User;
-use App\UseCases\Projects\AddMembersToProjectUseCase;
+use App\UseCases\Projects\AddUsersToProjectUseCase;
 use App\UseCases\Projects\AddProjectUseCase;
-use App\UseCases\Projects\DTOs\AddMembersToProjectInputDTO;
+use App\UseCases\Projects\DTOs\AddUsersToProjectInputDTO;
 use App\UseCases\Projects\DTOs\AddProjectInputDTO;
+use App\UseCases\Projects\DTOs\UpdateProjectUserRoleInputDTO;
+use App\UseCases\Projects\DTOs\UpdateProjectUsersRolesInputDTO;
 use App\UseCases\Projects\GetBoardsWithTasksUseCase;
-use App\UseCases\Projects\GetMembersUseCase;
+use App\UseCases\Projects\GetUsersByProjectUseCase;
 use App\UseCases\Projects\GetProjectUseCase;
+use App\UseCases\Projects\UpdateProjectUserRoleUseCase;
+use App\UseCases\Projects\UpdateProjectUsersRolesUseCase;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 class ProjectController extends Controller
 {
-    // TODO: разделить создание проекта и добавления в него пользователей
-    public function addProject(AddProjectRequest $request, AddProjectUseCase $useCase): Project
+    public function addProject(Team $team, AddProjectRequest $request, AddProjectUseCase $useCase): JsonResponse
     {
+        $user = $request->user();
         $addProjectDTO = AddProjectInputDTO::fromRequest($request);
-
-        return $useCase->execute($addProjectDTO);
+        $project = $useCase->execute($user, $team, $addProjectDTO);
+        return new JsonResponse([
+            'success' => true,
+            'data' => $project->toArray(),
+        ], 200);
     }
 
     public function getProjects(Request $request, GetProjectUseCase $useCase): JsonResponse
     {
         $user = $request->user();
         $projects = $useCase->execute($user);
-        $response = $projects->toArray();
-
         return new JsonResponse([
             'success' => true,
-            'data' => $response,
+            'data' => $projects->toArray(),
         ], 200);
     }
 
-    public function addMembersToProject(Project $project, AddMembersToProjectRequest $request, AddMembersToProjectUseCase $useCase): JsonResponse
+    public function addUsersToProject(
+        Project $project,
+        AddUsersToProjectRequest $request,
+        AddUsersToProjectUseCase $useCase
+    ): JsonResponse
     {
-        $addMembersToProjectDTO = AddMembersToProjectInputDTO::fromRequest($request);
-        $useCase->execute($project, $addMembersToProjectDTO);
-
+        $addUsersToProjectDTO = AddUsersToProjectInputDTO::fromRequest($request);
+        $useCase->execute($project, $addUsersToProjectDTO);
         return new JsonResponse([
             'success' => true,
         ], 201);
     }
 
-    public function getMembers(Project $project, GetMembersUseCase $useCase, Request $request): JsonResponse
+    public function getUsersByProject(Project $project, GetUsersByProjectUseCase $useCase): JsonResponse
     {
-        if ($project->team_id !== $request->user()->team_id) {
-            throw new AccessDeniedHttpException;
-        }
-        $members = $useCase->execute($project);
-        $response = $members->toArray();
-
+        $users = $useCase->execute($project);
         return new JsonResponse([
             'success' => true,
-            'data' => $response,
+            'data' => $users->toArray(),
         ], 200);
     }
 
-    public function getBoardsWithTasks(
-        Request $request,
-        Project $project,
-        GetBoardsWithTasksUseCase $useCase
-    ): JsonResponse {
-        /** @var User $user */
-        $user = $request->user();
-        if ($user->team_id !== $project->team_id) {
-            throw new AccessDeniedHttpException;
-        }
+    public function getBoardsWithTasks(Project $project, GetBoardsWithTasksUseCase $useCase): JsonResponse
+    {
         $boardsWithTasks = $useCase->execute($project);
-        $response = $boardsWithTasks->toArray();
-
         return new JsonResponse([
             'success' => true,
-            'data' => $response,
+            'data' => $boardsWithTasks->toArray(),
+        ], 200);
+    }
+
+    public function updateProjectUsersRoles(
+        Project $project,
+        UpdateProjectUsersRolesRequest $request,
+        UpdateProjectUsersRolesUseCase $useCase
+    ): JsonResponse
+    {
+        $updateProjectUsersRolesDTO = UpdateProjectUsersRolesInputDTO::fromRequest($request);
+        $useCase->execute($project, $updateProjectUsersRolesDTO);
+        return new JsonResponse([
+            'success' => true,
+        ], 200);
+    }
+
+    public function updateProjectUserRole(
+        Project $project,
+        User $user,
+        UpdateProjectUserRoleRequest $request,
+        UpdateProjectUserRoleUseCase $useCase
+    ): JsonResponse
+    {
+        $updateProjectUserRoleDTO = UpdateProjectUserRoleInputDTO::fromRequest($request);
+        $useCase->execute($project, $user, $updateProjectUserRoleDTO);
+        return new JsonResponse([
+            'success' => true,
         ], 200);
     }
 }
