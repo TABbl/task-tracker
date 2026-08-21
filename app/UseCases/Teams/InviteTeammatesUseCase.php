@@ -51,6 +51,8 @@ class InviteTeammatesUseCase
 
     private function getEmailsAlreadyInTeam(array $emails, Team $team): array
     {
+        // TODO: TeamUser now uses SoftDeletes, so archived members are not filtered out here
+        // and can be invited again. Review whether re-inviting archived members is intended.
         return TeamUser::query()
             ->join('users', 'users.id', '=', 'team_users.user_id')
             ->where('team_users.team_id', $team->id)

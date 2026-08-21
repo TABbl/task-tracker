@@ -38,9 +38,6 @@ class TaskController extends Controller
     {
         /** @var User $user */
         $user = $request->user();
-        if ($user->team_id !== $board->project()->first()->team_id || (!$user->isAdmin() && !$user->isManager())) {
-            throw new AccessDeniedHttpException;
-        }
         $addTaskDTO = AddTaskToBoardInputDTO::fromRequest($request);
         $task = $useCase->execute($user, $board, $addTaskDTO);
         return new JsonResponse([
