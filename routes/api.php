@@ -24,6 +24,7 @@ use Illuminate\Support\Facades\Route;
 Route::post('/registration', [RegistrationController::class, 'register']);
 
 Route::prefix('/auth')->group(function () {
+    // TODO: add rate limit
     Route::post('/send-email-code', [AuthController::class, 'sendAuthCodeToEmail']);
     Route::post('/authenticate', [AuthController::class, 'authenticateUser']);
     Route::post('/validate-token', [AuthController::class, 'validateToken']);
@@ -35,24 +36,35 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::prefix('/teams')->group(function () {
         Route::post('/accept-invite', [TeamController::class, 'acceptTeamInvitation']);
-        Route::post('/{team}/invite-teammates', [TeamController::class, 'inviteTeammates']);
+        Route::post('/{team}/invite-teammates', [TeamController::class, 'inviteTeammates'])
+            ->middleware('team.role:ADMIN,MANAGER');
     });
 
     Route::prefix('/projects')->group(function () {
-        Route::post('/', [ProjectController::class, 'addProject'])
-            ->middleware('role:ADMIN,MANAGER');
+        Route::post('/{team}', [ProjectController::class, 'addProject'])->middleware('team.role:ADMIN,MANAGER');
         Route::get('/', [ProjectController::class, 'getProjects']);
-        Route::post('/{project}/members', [ProjectController::class, 'addMembersToProject'])
-            ->middleware('role:ADMIN,MANAGER');
-        Route::get('/{project}/members', [ProjectController::class, 'getMembers']);
+        Route::post('/{project}/users', [ProjectController::class, 'addUsersToProject'])
+            ->middleware('project.role:ADMIN,MANAGER');
+        Route::get('/{project}/users', [ProjectController::class, 'getUsersByProject'])
+            ->middleware('project.role:ADMIN,MANAGER,MEMBER');
+        Route::patch('/{project}/users/roles', [ProjectController::class, 'updateProjectUsersRoles'])
+            ->middleware('project.role:ADMIN,MANAGER');
+        Route::patch('/{project}/users/{user}/role', [ProjectController::class, 'updateProjectUserRole'])
+            ->middleware('project.role:ADMIN,MANAGER');
 
         Route::prefix('/{project}/boards')->group(function () {
-            Route::get('/', [ProjectController::class, 'getBoardsWithTasks']);
-            Route::put('/{board}', [BoardController::class, 'updateBoardTitle']);
-            Route::delete('/{board}', [BoardController::class, 'deleteBoard']);
-            Route::post('/{board}/columns', [BoardController::class, 'addColumnToBoard']);
-            Route::delete('/{board}/columns/{boardColumn}', [BoardController::class, 'deleteBoardColumn']);
-            Route::put('/{board}/columns/{boardColumn}', [BoardController::class, 'updateBoardColumn']);
+            Route::get('/', [ProjectController::class, 'getBoardsWithTasks'])
+                ->middleware('project.role:ADMIN,MANAGER,MEMBER');
+            Route::put('/{board}', [BoardController::class, 'updateBoardTitle'])
+                ->middleware('project.role:ADMIN,MANAGER');
+            Route::delete('/{board}', [BoardController::class, 'deleteBoard'])
+                ->middleware('project.role:ADMIN,MANAGER');
+            Route::post('/{board}/columns', [BoardController::class, 'addColumnToBoard'])
+                ->middleware('project.role:ADMIN,MANAGER');
+            Route::delete('/columns/{boardColumn}', [BoardController::class, 'deleteBoardColumn'])
+                ->middleware('project.role:ADMIN,MANAGER');
+            Route::put('/columns/{boardColumn}', [BoardController::class, 'updateBoardColumn'])
+                ->middleware('project.role:ADMIN,MANAGER');
 
             Route::prefix('{board}/tasks')->group(function () {
                 Route::post('/', [TaskController::class, 'addTask']);

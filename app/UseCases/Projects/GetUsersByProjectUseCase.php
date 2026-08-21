@@ -5,7 +5,7 @@ namespace App\UseCases\Projects;
 use App\Models\Projects\Project;
 use Illuminate\Support\Collection;
 
-class GetMembersUseCase
+class GetUsersByProjectUseCase
 {
     public function execute(Project $project): Collection
     {

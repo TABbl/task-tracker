@@ -11,7 +11,6 @@ use Illuminate\Support\Str;
 
 class InviteTeammatesUseCase
 {
-    // TODO: проверить метод инвайта в команду, проверить миграции
     public function execute(InviteTeammatesInputDTO $dto, Team $team): void
     {
         DB::transaction(function () use ($dto, $team) {

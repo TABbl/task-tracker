@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use App\Enums\Teams\TeamUserRoleEnum;
+use App\Models\Projects\Project;
 use App\Models\Projects\ProjectUser;
 use App\Models\Tasks\TaskUser;
 use App\Models\Teams\TeamUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -44,16 +46,23 @@ class User extends Authenticatable implements HasMedia
         return $this->hasMany(ProjectUser::class, 'user_id', 'id');
     }
 
+    public function projects(): BelongsToMany
+    {
+        return $this->belongsToMany(Project::class, 'project_users', 'user_id', 'project_id');
+    }
+
     public function taskUsers(): HasMany
     {
         return $this->hasMany(TaskUser::class, 'user_id', 'id');
     }
 
+    // TODO: remove
     public function isAdmin(): bool
     {
         return $this->role === TeamUserRoleEnum::ADMIN->value;
     }
 
+    // TODO: remove
     public function isManager(): bool
     {
         return $this->role === TeamUserRoleEnum::MANAGER->value;
