@@ -38,6 +38,15 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/accept-invite', [TeamController::class, 'acceptTeamInvitation']);
         Route::post('/{team}/invite-teammates', [TeamController::class, 'inviteTeammates'])
             ->middleware('team.role:ADMIN,MANAGER');
+
+        Route::prefix('/{team}/users')->group(function () {
+            Route::get('/', [TeamController::class, 'getTeamUsers'])
+                ->middleware('team.role:ADMIN,MANAGER,MEMBER');
+            Route::delete('/{user}', [TeamController::class, 'archivingTeamUser'])
+                ->middleware('team.role:ADMIN,MANAGER');
+            Route::patch('/{user}/role', [TeamController::class, 'updateTeamUserRole'])
+                ->middleware('team.role:ADMIN');
+        });
     });
 
     Route::prefix('/projects')->group(function () {
@@ -67,7 +76,8 @@ Route::middleware('auth:sanctum')->group(function () {
                 ->middleware('project.role:ADMIN,MANAGER');
 
             Route::prefix('{board}/tasks')->group(function () {
-                Route::post('/', [TaskController::class, 'addTask']);
+                Route::post('/', [TaskController::class, 'addTask'])
+                    ->middleware('project.role:ADMIN,MANAGER,MEMBER');
                 Route::patch('/{task}', [TaskController::class, 'updateTask']);
                 Route::delete('/{task}', [TaskController::class, 'deleteTask']);
                 Route::post('/{task}/priority', [TaskController::class, 'updateTaskPriority']);

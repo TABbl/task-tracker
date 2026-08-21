@@ -26,6 +26,8 @@ class EnsureTeamRole
             $roles
         );
 
+        // TODO: TeamUser now uses SoftDeletes, so archived members are excluded from this
+        // check and lose role-based access. Review whether this behavior is intended.
         abort_unless(
             TeamUser::where('team_id', $team->id)
                 ->where('user_id', $user->id)

@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Enums\Teams\TeamUserRoleEnum;
 use App\Models\Projects\Project;
 use App\Models\Projects\ProjectUser;
 use App\Models\Tasks\TaskUser;
@@ -54,18 +53,6 @@ class User extends Authenticatable implements HasMedia
     public function taskUsers(): HasMany
     {
         return $this->hasMany(TaskUser::class, 'user_id', 'id');
-    }
-
-    // TODO: remove
-    public function isAdmin(): bool
-    {
-        return $this->role === TeamUserRoleEnum::ADMIN->value;
-    }
-
-    // TODO: remove
-    public function isManager(): bool
-    {
-        return $this->role === TeamUserRoleEnum::MANAGER->value;
     }
 
     public function registerMediaConversions(?Media $media = null): void

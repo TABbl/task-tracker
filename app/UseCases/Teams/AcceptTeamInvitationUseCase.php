@@ -24,6 +24,9 @@ class AcceptTeamInvitationUseCase
             throw new AccessDeniedHttpException();
         }
         DB::transaction(function () use ($user, $invitation) {
+            // TODO: TeamUser now uses SoftDeletes, so this check ignores archived memberships:
+            // instead of restoring the archived row, a new one is created, which may lead to
+            // duplicate (team_id, user_id) rows. Review: restore archived membership or keep as is.
             $alreadyInTeam = TeamUser::query()->where('team_id', $invitation->team_id)
                 ->where('user_id', $user->id)->exists();
             if (!$alreadyInTeam) {
